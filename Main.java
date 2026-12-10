@@ -13,7 +13,6 @@ import java.awt.*;
 
 public class Main extends JPanel {
     final static int tickSpeed = 200;
-    // Minus 1 to account for 0-based indexing
     final static int mapSizex = 20, mapSizey = 20;
 
     static JFrame frame = new JFrame("Snake");

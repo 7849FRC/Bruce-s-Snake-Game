@@ -43,7 +43,8 @@ public class Input extends JFrame implements KeyListener {
         }
 
         if (e.getKeyCode() == KeyEvent.VK_SPACE && Main.snake.alive == false) {
-            // Exit the game
+
+            // Running in a new thread because of start game loop.
             Runnable task = () -> {
                 Main.restartGame(); // Restart the game when space is pressed and the snake is dead
             };
@@ -51,7 +52,7 @@ public class Input extends JFrame implements KeyListener {
             // Spawn the thread
             new Thread(task).start();
 
-            // Yes
+
 
         }
     }
