@@ -14,7 +14,7 @@ import java.awt.*;
 public class Main extends JPanel {
     final static int tickSpeed = 200;
     // Minus 1 to account for 0-based indexing
-    final static int mapSizex = 20 - 1, mapSizey = 20 - 1;
+    final static int mapSizex = 20, mapSizey = 20;
 
     static JFrame frame = new JFrame("Snake");
     static JPanel panel = new Main();
@@ -79,7 +79,8 @@ public class Main extends JPanel {
         endLabel.setSize(500,200);
         snake = new Snake();
         apple = new Cell(7, 16);
-        //panel.repaint();
+        panel.repaint();
+
         endLabel.setVisible(false);
 
         startGame();
@@ -87,7 +88,7 @@ public class Main extends JPanel {
 
     static void startGame() {
         while (snake.alive == true) {
-
+            snake.move();
               if (snake.head.row >= mapSizey || snake.head.row < 0 || snake.head.col >= mapSizex || snake.head.col < 0) {
                 snake.alive = false;
                 break;
@@ -99,7 +100,7 @@ public class Main extends JPanel {
                 newApple();
             }
 
-            snake.move();
+
             if (snake.bodyCollided()) {
                 snake.alive = false;
                 break;
@@ -116,7 +117,7 @@ public class Main extends JPanel {
     }
 
     static void main(String[] args) {
-        frame.setSize(700,750);
+        frame.setSize(800,800);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationRelativeTo(null);
 
@@ -131,11 +132,11 @@ public class Main extends JPanel {
         panel.setLayout(null);
 
         foodCounter.setBounds(50,0,500,50);
-        endLabel.setBounds(700 / 2 - 200,750/2,200,100);
+        endLabel.setBounds(700 / 2 - 200,750/2,500,100);
         panel.add(endLabel);
         panel.add(foodCounter);
 
-        frame.add(panel);
+        frame.add(panel, BorderLayout.CENTER);
 
 
         frame.setVisible(true);

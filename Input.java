@@ -1,13 +1,21 @@
 import java.awt.event.*;
 import javax.swing.*;
+import java.util.ArrayList;
 
 public class Input extends JFrame implements KeyListener {
+    //ArrayList<Integer> keyEvents = new ArrayList<>();
+
     public Input() {
 
     }
 
     @Override
     public void keyPressed(KeyEvent e) {
+//        if (keyEvents.length >= 1) { return; }
+//        keyEvents[keyEvents.length] = e.getKeyCode();
+//
+//        int key = keyEvents.
+
         if (e.getKeyCode() == KeyEvent.VK_W && Main.snake.yD == 0) {
             // Move up
             Main.snake.rotateSnake("y", -1); // Move up
@@ -36,7 +44,13 @@ public class Input extends JFrame implements KeyListener {
 
         if (e.getKeyCode() == KeyEvent.VK_SPACE && Main.snake.alive == false) {
             // Exit the game
-            Main.restartGame(); // Restart the game when space is pressed and the snake is dead
+            Runnable task = () -> {
+                Main.restartGame(); // Restart the game when space is pressed and the snake is dead
+            };
+
+            // Spawn the thread
+            new Thread(task).start();
+
         }
     }
 
