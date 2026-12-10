@@ -51,6 +51,8 @@ public class Input extends JFrame implements KeyListener {
             // Spawn the thread
             new Thread(task).start();
 
+            // Yes
+
         }
     }
 
