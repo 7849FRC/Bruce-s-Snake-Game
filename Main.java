@@ -116,7 +116,7 @@ public class Main extends JPanel {
     }
 
     static void main(String[] args) {
-        frame.setSize(7,750);
+        frame.setSize(700,750);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationRelativeTo(null);
 
