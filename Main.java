@@ -12,17 +12,23 @@ import java.awt.*;
 // Snake head will start at r:7 c: 5
 
 public class Main extends JPanel {
+    final static int tickSpeed = 200;
+    // Minus 1 to account for 0-based indexing
+    final static int mapSizex = 20 - 1, mapSizey = 20 - 1;
+
     static JFrame frame = new JFrame("Snake");
     static JPanel panel = new Main();
-    static JLabel foodCounter = new JLabel("Food: ");
+    static JLabel foodCounter = new JLabel("Food: 0");
     static Snake snake = new Snake();
-    static JLabel endLabel = new JLabel("Your final size:");
-
+    static JLabel endLabel = new JLabel("SPACE to restart.");
+    static Cell apple = new Cell(7, 16);
 
     final int cellSize = 35;
 
     public Main() {
-
+        Input input = new Input();
+        this.addKeyListener(input);
+        this.setFocusable(true);
     }
 
     @Override
@@ -35,9 +41,13 @@ public class Main extends JPanel {
         g.setColor(new Color(150,200,150));
         g.fillRect(0, 50, 700, 700);
 
+        // Apple
+        g.setColor(Color.RED);
+        g.fillRect(apple.col * cellSize, apple.row * cellSize + 50, cellSize, cellSize);
+
         // Head
         g.setColor(Color.GREEN);
-        g.fillRect(snake.head.col * cellSize, (snake.head.row*cellSize) + 50, cellSize, cellSize);
+        g.fillRect(snake.head.col * cellSize , (snake.head.row*cellSize) + 50, cellSize, cellSize);
 
 
         //Body
@@ -50,11 +60,63 @@ public class Main extends JPanel {
     }
 
     static void endGame() {
-        endLabel.setSize(200,200);
+         endLabel.setVisible(true);
+    }
+
+    static void newApple() {
+        apple.row = (int)(Math.random() * mapSizey);
+        apple.col = (int)(Math.random() * mapSizex);
+
+        // Makes sure apple not on snake.
+        while (apple.row == snake.head.row && apple.col == snake.head.col) {
+            apple.row = (int)(Math.random() * mapSizey);
+            apple.col = (int)(Math.random() * mapSizex);
+        }
+    }
+
+    static void restartGame() {
+        foodCounter.setText("Food: 0");
+        endLabel.setSize(500,200);
+        snake = new Snake();
+        apple = new Cell(7, 16);
+        //panel.repaint();
+        endLabel.setVisible(false);
+
+        startGame();
+    }
+
+    static void startGame() {
+        while (snake.alive == true) {
+
+              if (snake.head.row >= mapSizey || snake.head.row < 0 || snake.head.col >= mapSizex || snake.head.col < 0) {
+                snake.alive = false;
+                break;
+            }
+
+             if (snake.head.row == apple.row && snake.head.col == apple.col) {
+                foodCounter.setText("Food: " + (snake.size - 2));
+                snake.grow();
+                newApple();
+            }
+
+            snake.move();
+            if (snake.bodyCollided()) {
+                snake.alive = false;
+                break;
+            }
+
+            panel.repaint();
+           
+            new Wait(tickSpeed);
+            snake.rotationRequest = false;
+        }
+
+       
+        endGame();
     }
 
     static void main(String[] args) {
-        frame.setSize(700,750);
+        frame.setSize(7,750);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationRelativeTo(null);
 
@@ -62,14 +124,14 @@ public class Main extends JPanel {
         endLabel.setFont(new Font("Serif", Font.BOLD, 30));
         foodCounter.setFont(new Font("Serif", Font.BOLD, 15));
         foodCounter.setForeground(Color.white);
-        endLabel.setVisible(true);
+        endLabel.setVisible(false);
         foodCounter.setVisible(true);
 
         panel.setBackground(Color.black);
         panel.setLayout(null);
 
         foodCounter.setBounds(50,0,500,50);
-        //endLabel.setBounds(700 / 2 - 200,750/2,200,100);
+        endLabel.setBounds(700 / 2 - 200,750/2,200,100);
         panel.add(endLabel);
         panel.add(foodCounter);
 
@@ -77,5 +139,7 @@ public class Main extends JPanel {
 
 
         frame.setVisible(true);
+
+        startGame();
     }
 }

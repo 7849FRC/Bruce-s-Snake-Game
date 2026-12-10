@@ -1,7 +1,7 @@
 public class Wait {
-    Wait(int seconds) {
+    Wait(int miliseconds) {
         try {
-            Thread.sleep(seconds * 1000); // pause for 1 second
+            Thread.sleep(miliseconds); // pause for 1 second
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
