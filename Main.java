@@ -13,16 +13,16 @@ import java.awt.*;
 
 public class Main extends JPanel {
     final static int tickSpeed = 200;
-    final static int mapSizex = 20, mapSizey = 20;
+    final static int mapSizex = 15, mapSizey = 15;
 
     static JFrame frame = new JFrame("Snake");
     static JPanel panel = new Main();
     static JLabel foodCounter = new JLabel("Food: 0");
     static Snake snake = new Snake();
     static JLabel endLabel = new JLabel("SPACE to restart.");
-    static Cell apple = new Cell(7, 16);
+    static Cell apple = new Cell(7, 9);
 
-    final int cellSize = 35;
+    final int cellSize = 700 / mapSizex;
 
     public Main() {
         Input input = new Input();
@@ -67,9 +67,11 @@ public class Main extends JPanel {
         apple.col = (int)(Math.random() * mapSizex);
 
         // Makes sure apple not on snake.
-        while (apple.row == snake.head.row && apple.col == snake.head.col) {
-            apple.row = (int)(Math.random() * mapSizey);
-            apple.col = (int)(Math.random() * mapSizex);
+        for (Cell bodycell : snake.body) {
+            if (apple.row == bodycell.row && apple.col == bodycell.col || apple.row == snake.head.row && apple.col == snake.head.col) {
+                newApple();
+                return;
+            }
         }
     }
 
@@ -77,7 +79,7 @@ public class Main extends JPanel {
         foodCounter.setText("Food: 0");
         endLabel.setSize(500,200);
         snake = new Snake();
-        apple = new Cell(7, 16);
+        apple = new Cell(7, 9);
         panel.repaint();
 
         endLabel.setVisible(false);

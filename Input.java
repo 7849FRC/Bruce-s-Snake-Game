@@ -1,6 +1,5 @@
 import java.awt.event.*;
 import javax.swing.*;
-import java.util.ArrayList;
 
 public class Input extends JFrame implements KeyListener {
     //ArrayList<Integer> keyEvents = new ArrayList<>();
